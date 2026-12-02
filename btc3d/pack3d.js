@@ -85,7 +85,7 @@
   var collarMat = new THREE.MeshStandardMaterial({ color: 0xf2eee3, roughness: 0.9 });
 
   // ---------- geometry (mm) ----------
-  var W = 61, D = 26, H = 89, BODY = 68, LID = 21, T = 0.45, E = 0.07;
+  var W = 66, D = 28, H = 89, BODY = 68, LID = 21, T = 0.45, E = 0.07;
   var printed = [];
   function quad(parent, face, bl, br, tr, tl, v0, v1) {
     var g = new THREE.BufferGeometry();
@@ -156,7 +156,7 @@
   }
   var stick = {};
   (function () {
-    var R = 3.95, L = 84, FIL = 22, P = 8.1, ROW = 8 * 0.866, n = 20, i = 0;
+    var R = 4.35, L = 84, FIL = 22, P = 8.85, ROW = 8.7 * 0.866, n = 20, i = 0;
     var tubeG = new THREE.CylinderGeometry(R, R, L - FIL, 24, 1, true), filtG = new THREE.CylinderGeometry(R, R, FIL, 24, 1, true);
     var endG = new THREE.CircleGeometry(R, 24); endG.rotateX(Math.PI / 2);
     var tubeM = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 1, metalness: 0, envMapIntensity: 0.25, bumpMap: paperTex(), bumpScale: 0.12 });

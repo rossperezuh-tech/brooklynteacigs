@@ -92,7 +92,7 @@
       });
     }
 
-    var W = 61, D = 26, H = 89;
+    var W = 66, D = 28, H = 89;
     function quad(g, m, bl, br, tr, tl) {
       var geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute([].concat(bl, br, tr, tl), 3));
