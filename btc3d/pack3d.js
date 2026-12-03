@@ -85,7 +85,7 @@
   var collarMat = new THREE.MeshStandardMaterial({ color: 0xf2eee3, roughness: 0.9 });
 
   // ---------- geometry (mm) ----------
-  var W = 66, D = 28, H = 89, BODY = 68, LID = 21, T = 0.45, E = 0.07;
+  var W = 66, D = 28, H = 89, BODY = 63.5, LID = 25.4, T = 0.45, E = 0.07;
   var printed = [];
   function quad(parent, face, bl, br, tr, tl, v0, v1) {
     var g = new THREE.BufferGeometry();
