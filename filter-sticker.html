@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter sticker 3D · Brooklyn Tea Cigs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0d0b;--panel:#171512;--line:#2e2a23;--ink:#efe8d8;--mute:#a39a88;--gold:#d5af5a;--gold2:#f0d58e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Avenir Next",Arial,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;padding:18px 20px 10px;max-width:1320px;margin:0 auto}
+h1{font:700 clamp(24px,4vw,34px)/1.05 "Bodoni Moda",Didot,serif;margin:0;color:var(--gold)}
+#spec{color:var(--mute);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 20px 28px;max-width:1320px;margin:0 auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:0 12px 24px}header{padding:14px 14px 8px}}
+#stage{position:relative;height:min(72vh,680px);min-height:380px;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+ background:radial-gradient(90% 70% at 50% 40%,#2a251c,#0b0a08 75%);touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+#vAR{display:inline-flex;align-items:center;font:500 14px Jost,sans-serif;color:#17130a;background:var(--gold);border-radius:8px;min-height:40px;padding:8px 12px;text-decoration:none}#vAR[hidden]{display:none}#vAR img{width:0;height:0}
+.views{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--mute);font-size:13px;pointer-events:none}
+button,.seg label{font:500 14px Jost,sans-serif;color:var(--ink);background:#221f19;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:#17130a;border-color:var(--gold)}
+button.primary{background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:14px;align-self:start}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font:600 13px Jost,sans-serif;color:var(--gold);margin-bottom:6px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.row output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+input[type=text],select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0f0e0c;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+input[type=color]{width:52px;height:36px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px}
+input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label{display:grid;place-items:center;padding:0;text-align:center;font-size:13px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--gold);color:#17130a;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);min-height:36px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+#flat{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#flat h2,#dl h2{font:700 20px/1.1 "Bodoni Moda",serif;margin:0 0 8px;color:var(--ink)}
+#flatwrap{position:relative}
+#flatc{width:100%;height:auto;display:block;border-radius:4px}
+#ovl{position:absolute;top:0;bottom:0;left:0;border:2px dashed #fff;background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 6px,rgba(255,255,255,.05) 6px 12px);border-radius:4px}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+#dl{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#dlmsg{min-height:1.4em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Filter sticker in 3D</h1>
+  <div id="spec">Sticker 30.0 × 9.0 mm · 8.7 mm tube</div>
+</header>
+<main>
+  <section id="stage" aria-label="3D cigarette with the filter sticker">
+    <div id="load">Loading the 3D model…</div>
+    <div class="views">
+      <button id="vClose" class="on" type="button">Close-up</button>
+      <button id="vWhole" type="button">Whole cigarette</button>
+      <button id="vSpin" class="on" type="button" aria-pressed="true">Spinning</button>
+      <a id="vAR" rel="ar" href="btc3d/btc-cigarette.usdz" hidden><img alt="" src="data:,">View in your room</a>
+    </div>
+    <div class="hint">Drag to turn · pinch or scroll to zoom</div>
+  </section>
+
+  <aside id="panel" aria-label="Edit the sticker">
+    <fieldset>
+      <legend>Look</legend>
+      <div class="seg" role="radiogroup" aria-label="Colour style">
+        <label><input type="radio" name="preset" value="kraft"><span>Kraft</span></label>
+        <label><input type="radio" name="preset" value="black"><span>Black & gold</span></label>
+        <label><input type="radio" name="preset" value="custom"><span>Custom</span></label>
+      </div>
+      <div class="row"><span>Paper</span><input type="color" id="paper" aria-label="Sticker paper colour"><span></span></div>
+      <div class="row"><span>Ink</span><input type="color" id="ink" aria-label="Sticker ink colour"><span></span></div>
+      <label class="chk"><input type="checkbox" id="vine"> Leaf and flower vine</label>
+    </fieldset>
+    <fieldset>
+      <legend>Wording</legend>
+      <input type="text" id="text" maxlength="34" aria-label="Sticker wording" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Font">
+        <label><input type="radio" name="font" value="Bodoni Moda"><span>Bodoni</span></label>
+        <label><input type="radio" name="font" value="Jost"><span>Jost</span></label>
+        <span></span>
+      </div>
+      <div class="seg seg2" role="radiogroup" aria-label="Times around the tube">
+        <label><input type="radio" name="reps" value="1"><span>Once around</span></label>
+        <label><input type="radio" name="reps" value="2"><span>Twice around</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Size</legend>
+      <div class="row"><span>Band height</span><input type="range" id="H" min="6" max="12" step="0.1" aria-label="Band height in millimetres"><output id="oH"></output></div>
+      <div class="row"><span>Gap above body</span><input type="range" id="gap" min="0" max="8" step="0.1" aria-label="Gap between sticker and tube body"><output id="ogap"></output></div>
+      <div class="row"><span>Tube diameter</span><input type="range" id="D" min="7" max="10" step="0.1" aria-label="Tube diameter"><output id="oD"></output></div>
+      <div class="row"><span>Filter length</span><input type="range" id="F" min="15" max="35" step="0.5" aria-label="Filter length"><output id="oF"></output></div>
+    </fieldset>
+    <fieldset>
+      <legend>Tube</legend>
+      <div class="row"><span>Filter paper</span><input type="color" id="filterColor" aria-label="Filter paper colour"><span></span></div>
+      <div class="row"><span>Tube paper</span><input type="color" id="bodyColor" aria-label="Tube paper colour"><span></span></div>
+      <label class="chk"><input type="checkbox" id="fpat"> Pattern on the filter</label>
+    </fieldset>
+    <div class="btns">
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="reset" type="button">Back to my design</button>
+    </div>
+  </aside>
+
+  <section id="flat">
+    <h2>Print layout</h2>
+    <div id="flatwrap"><canvas id="flatc"></canvas><div id="ovl" title="Overlap: this end goes under"></div></div>
+    <p class="note">The striped end is the overlap. Stick that end down first, wrap around, and finish on top of it. The wording lines up across the seam.</p>
+  </section>
+
+  <section id="dl">
+    <h2>Download</h2>
+    <div class="btns" id="dlbtns">
+      <button class="primary" id="dPdf" type="button">Print PDF, exact size</button>
+      <button id="dSheet" type="button">Sheet of stickers (Letter PDF)</button>
+      <button id="dPng" type="button">Print PNG, 1200 dpi</button>
+      <button id="dZip" type="button">3D model for Blender and iPhone (.zip)</button>
+      <button id="dStl" type="button">3D shape (.stl)</button>
+    </div>
+    <p class="note" id="dlmsg">Every file uses the design shown above.</p>
+    <p class="note">The model .zip holds a .glb file, which opens in Blender for editing and in most 3D viewers, and a .usdz file, which an iPhone opens in 3D and AR from the Files app. The .stl file is the shape only, for 3D printing.</p>
+  </section>
+</main>
+
+<script src="btc3d/vendor/three.min.js"></script>
+<script src="btc3d/vendor/OrbitControls.js"></script>
+<script src="btc3d/vendor/RoomEnvironment.js"></script>
+<script src="btc3d/vendor/GLTFExporter.js"></script>
+<script src="btc3d/vendor/STLExporter.js"></script>
+<script src="btc3d/vendor/fflate.min.js"></script>
+<script src="btc3d/vendor/USDZExporter.js"></script>
+<script src="btc3d/vendor/jszip.min.js"></script>
+<script src="btc3d/vendor/jspdf.umd.min.js"></script>
+<script>
+{
+const OVERLAP = 2.7, KEY = 'btc-filter-sticker-v1';
+const PRESETS = {kraft:{paper:'#ddcaa0',ink:'#3c3833'}, black:{paper:'#0e0d0b',ink:'#d5af5a'}};
+const DEFAULTS = {preset:'kraft',paper:'#ddcaa0',ink:'#3c3833',vine:true,text:'BROOKLYN TEA CIGS',font:'Bodoni Moda',reps:1,
+  H:9,gap:0.2,D:8.7,F:26,filterColor:'#e4d2a6',bodyColor:'#5c5464',fpat:true};
+let S = Object.assign({}, DEFAULTS);
+try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) S = Object.assign({}, DEFAULTS, saved); } catch (e) {}
+const $ = id => document.getElementById(id);
+const circ = () => Math.PI * S.D;
+const stickerLen = () => circ() + OVERLAP;
+
+/* ---------- sticker artwork (all measurements in mm, y up from the band's lower edge) ---------- */
+function leaf(c, x, y, ang, L, w, filled, lw) {
+  const a = ang * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+  c.beginPath(); c.moveTo(x, y);
+  c.bezierCurveTo(x+ux*L*.25+nx*w*1.3, y+uy*L*.25+ny*w*1.3, x+ux*L*.75+nx*w*1.1, y+uy*L*.75+ny*w*1.1, x+ux*L, y+uy*L);
+  c.bezierCurveTo(x+ux*L*.75-nx*w*1.1, y+uy*L*.75-ny*w*1.1, x+ux*L*.25-nx*w*1.3, y+uy*L*.25-ny*w*1.3, x, y);
+  c.lineWidth = lw;
+  if (filled) c.fill();
+  c.stroke();
+  if (!filled) { c.beginPath(); c.moveTo(x, y); c.lineTo(x+ux*L*.82, y+uy*L*.82); c.lineWidth = lw*.7; c.stroke(); }
+}
+function flower(c, x, y, r, lw) {
+  c.lineWidth = lw;
+  for (let k = 0; k < 5; k++) {
+    const a = (90 + k*72) * Math.PI / 180;
+    c.beginPath(); c.arc(x+Math.cos(a)*r*.62, y+Math.sin(a)*r*.62, r*.42, 0, 7); c.stroke();
+  }
+  c.beginPath(); c.arc(x, y, r*.26, 0, 7); c.fill();
+}
+function vine(c, yc, flip, x0, x1, per, hs) {
+  const amp = .38*hs;
+  c.lineWidth = .12*hs; c.beginPath();
+  for (let x = x0; x <= x1 + .05; x += .1) {
+    const y = yc + amp*Math.sin(2*Math.PI*x/per)*flip;
+    x === x0 ? c.moveTo(x, y) : c.lineTo(x, y);
+  }
+  c.stroke();
+  for (let k = Math.floor(x0/per) - 1; k <= Math.ceil(x1/per) + 1; k++) {
+    const b = k*per;
+    flower(c, b + per*.25, yc + (amp + .5*hs)*flip, .7*hs, .1*hs);
+    for (const [t, side] of [[.47,-1],[.62,1],[.95,-1]]) {
+      const lx = b + per*t, ly = yc + amp*Math.sin(2*Math.PI*t)*flip;
+      const ang = flip > 0 ? (side > 0 ? 60 : 120) : (side > 0 ? -60 : -120);
+      leaf(c, lx, ly, ang, 1.25*hs, .32*hs, t === .62, .11*hs);
+    }
+    for (const [dx, dy] of [[.75,-.55],[.8,.05]]) {
+      c.beginPath(); c.arc(b + per*dx, yc + (-amp + dy*hs)*flip, .16*hs, 0, 7); c.fill();
+    }
+  }
+}
+/* draw the sticker into canvas cv: x from X0..X1 mm, y from -b..H+b mm, k px per mm */
+function drawSticker(cv, k, X0, X1, b) {
+  const H = S.H, hs = H/9, C = circ(), Y1 = H + b;
+  cv.width = Math.round((X1 - X0)*k); cv.height = Math.round((H + 2*b)*k);
+  const c = cv.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);
+  c.fillStyle = S.paper; c.fillRect(0, 0, cv.width, cv.height);
+  c.setTransform(k, 0, 0, -k, -X0*k, Y1*k);
+  c.strokeStyle = S.ink; c.fillStyle = S.ink; c.lineCap = 'round'; c.lineJoin = 'round';
+  const xa = X0 - 1, xb = X1 + 1;
+  if (S.vine) {
+    const per = C / Math.max(2, Math.round(C/9.1));
+    vine(c, 7.05*hs, 1, xa, xb, per, hs);
+    vine(c, 1.95*hs, -1, xa, xb, per, hs);
+  }
+  const y1 = 3.15*hs, y2 = 5.85*hs;
+  c.fillRect(xa, y1, xb - xa, y2 - y1);
+  // lettering: one line per repeat, spread to fill the circumference exactly
+  const n = S.reps, P = C/n, text = (S.text || ' ').toUpperCase(), sep = .08*P;
+  const weight = S.font === 'Jost' ? 600 : 700;
+  c.setTransform(1,0,0,1,0,0);
+  c.font = `${weight} 100px "${S.font}"`;
+  const capR = c.measureText('H').actualBoundingBoxAscent / 100;
+  const adv = [...text].map(ch => c.measureText(ch).width / 100);
+  const nat = adv.reduce((a, v) => a + v, 0);
+  let cap = Math.min(.6*(y2 - y1), 1.62*hs), size = cap/capR;
+  let track = (P - sep - nat*size) / text.length;
+  if (track < .04) { size = (P - sep - .04*text.length) / nat; track = .04; cap = size*capR; }
+  const base = (y1 + y2)/2 - cap/2;
+  c.font = `${weight} ${size*k}px "${S.font}"`;
+  c.fillStyle = S.paper;
+  const toPx = (x, y) => [(x - X0)*k, (Y1 - y)*k];
+  for (let r = Math.floor((X0 - P)/P); r * P < X1 + P; r++) {
+    let x = .044*P + r*P;
+    for (let i = 0; i < text.length; i++) {
+      const [px, py] = toPx(x, base); c.fillText(text[i], px, py); x += adv[i]*size + track;
+    }
+    const lx = x - track/2 + sep/2, L = .68*sep;
+    c.setTransform(k, 0, 0, -k, -X0*k, Y1*k);
+    c.strokeStyle = S.paper;
+    leaf(c, lx - L/2, (y1 + y2)/2, 0, L, .16*sep, true, .05*hs);
+    c.setTransform(1,0,0,1,0,0);
+  }
+  return cv;
+}
+
+/* ---------- flat print preview ---------- */
+function drawFlat() {
+  const L = stickerLen(), cv = $('flatc');
+  drawSticker(cv, 40, 0, L, 0);
+  $('ovl').style.width = (OVERLAP/L*100) + '%';
+  $('spec').textContent = `Sticker ${L.toFixed(1)} × ${S.H.toFixed(1)} mm · wraps a ${S.D.toFixed(1)} mm tube with a ${OVERLAP} mm overlap`;
+}
+
+/* ---------- controls ---------- */
+const nums = {H:'mm', gap:'mm', D:'mm', F:'mm'};
+function syncUI() {
+  document.querySelectorAll('input[name=preset]').forEach(r => r.checked = r.value === S.preset);
+  document.querySelectorAll('input[name=font]').forEach(r => r.checked = r.value === S.font);
+  document.querySelectorAll('input[name=reps]').forEach(r => r.checked = +r.value === S.reps);
+  for (const id of ['paper','ink','filterColor','bodyColor']) $(id).value = S[id];
+  $('vine').checked = S.vine; $('fpat').checked = S.fpat; $('text').value = S.text;
+  for (const id in nums) { $(id).value = S[id]; $('o'+id).textContent = (+S[id]).toFixed(1) + ' mm'; }
+  $('undo').disabled = !hist.length;
+}
+const hist = []; let lastPush = 0;
+function snapshot() { const t = Date.now(); if (t - lastPush > 700) { hist.push(JSON.stringify(S)); if (hist.length > 60) hist.shift(); } lastPush = t; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function changed(what) { save(); syncUI(); drawFlat(); if (window.T) T.update(what); }
+function set(patch, what) { snapshot(); Object.assign(S, patch); changed(what); }
+
+document.querySelectorAll('input[name=preset]').forEach(r => r.addEventListener('change', () => {
+  const p = r.value; set(p === 'custom' ? {preset:p} : Object.assign({preset:p}, PRESETS[p]), 'sticker');
+}));
+document.querySelectorAll('input[name=font]').forEach(r => r.addEventListener('change', () => set({font:r.value}, 'sticker')));
+document.querySelectorAll('input[name=reps]').forEach(r => r.addEventListener('change', () => set({reps:+r.value}, 'sticker')));
+for (const id of ['paper','ink']) $(id).addEventListener('input', e => set({[id]:e.target.value, preset:'custom'}, 'sticker'));
+for (const id of ['filterColor','bodyColor']) $(id).addEventListener('input', e => set({[id]:e.target.value}, 'tube'));
+$('vine').addEventListener('change', e => set({vine:e.target.checked}, 'sticker'));
+$('fpat').addEventListener('change', e => set({fpat:e.target.checked}, 'tube'));
+$('text').addEventListener('input', e => set({text:e.target.value}, 'sticker'));
+for (const id in nums) $(id).addEventListener('input', e => set({[id]:+e.target.value}, 'geom'));
+$('undo').addEventListener('click', () => { if (!hist.length) return; S = JSON.parse(hist.pop()); lastPush = 0; changed('all'); });
+$('reset').addEventListener('click', () => set(Object.assign({}, DEFAULTS), 'all'));
+
+syncUI();
+document.fonts.load('700 40px "Bodoni Moda"').then(() => document.fonts.load('600 40px "Jost"')).catch(() => {}).then(() => {
+  drawFlat(); if (window.T) T.update('all');
+});
+drawFlat();
+
+/* ---------- 3D ---------- */
+function rng(seed) { return () => (seed = (seed*16807) % 2147483647) / 2147483647; }
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const m = v => Math.round(Math.max(0, Math.min(255, v*f)));
+  return `rgb(${m(r)},${m(g)},${m(b)})`;
+}
+function filterTex(cv) {
+  const C = circ(), F = S.F, k = 22;
+  cv.width = Math.round(C*k); cv.height = Math.round(F*k);
+  const c = cv.getContext('2d');
+  c.setTransform(1,0,0,1,0,0); c.fillStyle = S.filterColor; c.fillRect(0, 0, cv.width, cv.height);
+  if (!S.fpat) return cv;
+  c.setTransform(k, 0, 0, -k, 0, F*k);
+  c.strokeStyle = c.fillStyle = shade(S.filterColor, .72); c.lineCap = 'round';
+  const R = rng(7);
+  for (let i = 0; i < 26; i++) {
+    const x = R()*C, y = R()*F, kind = R(), ang = R()*360, s = .8 + R()*1.4;
+    for (const dx of [-C, 0, C]) {
+      if (kind < .4) leaf(c, x+dx, y, ang, 2.2*s, .55*s, kind < .15, .12);
+      else if (kind < .65) flower(c, x+dx, y, 1.1*s, .12);
+      else { c.beginPath(); c.arc(x+dx, y, .35*s, 0, 7); c.fill(); }
+    }
+  }
+  return cv;
+}
+function bodyTex(cv) {
+  cv.width = cv.height = 256; const c = cv.getContext('2d'), R = rng(3);
+  c.fillStyle = S.bodyColor; c.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) { c.fillStyle = R() < .5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.08)'; c.fillRect(R()*256, R()*256, 1 + R()*2, 1); }
+  return cv;
+}
+function endTex(cv) {
+  cv.width = cv.height = 256; const c = cv.getContext('2d');
+  c.fillStyle = S.filterColor; c.fillRect(0, 0, 256, 256);
+  c.strokeStyle = shade(S.filterColor, .7); c.lineWidth = 3; c.beginPath();
+  for (let t = 0; t < 30; t += .05) { const r = 8 + t*3.9, x = 128 + r*Math.cos(t), y = 128 + r*Math.sin(t); t ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke(); return cv;
+}
+
+function start3D() {
+  if (!window.THREE || !THREE.OrbitControls) { $('load').textContent = '3D could not load here. The print layout below still works.'; return; }
+  const stage = $('stage');
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.NoToneMapping;
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), .04).texture;
+  scene.add(new THREE.HemisphereLight(0xfff3dc, 0x1a160f, .35));
+  const key = new THREE.DirectionalLight(0xfff0d0, .95); key.position.set(60, 90, 80); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xd8e4ff, .45); rim.position.set(-80, 40, -70); scene.add(rim);
+  const camera = new THREE.PerspectiveCamera(28, 1, 1, 2000);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.minDistance = 20; controls.maxDistance = 400;
+
+  const cvs = {sticker: document.createElement('canvas'), filter: document.createElement('canvas'), body: document.createElement('canvas'), end: document.createElement('canvas')};
+  const tex = {};
+  for (const n in cvs) { tex[n] = new THREE.CanvasTexture(cvs[n]); tex[n].encoding = THREE.sRGBEncoding; tex[n].anisotropy = renderer.capabilities.getMaxAnisotropy(); }
+  tex.body.wrapS = tex.body.wrapT = THREE.RepeatWrapping; tex.body.repeat.set(3, 8);
+  const mat = {
+    sticker: new THREE.MeshStandardMaterial({map: tex.sticker, roughness: .55, metalness: 0, envMapIntensity: .45}),
+    filter: new THREE.MeshStandardMaterial({map: tex.filter, roughness: .9, envMapIntensity: .45}),
+    body: new THREE.MeshStandardMaterial({map: tex.body, roughness: .95, envMapIntensity: .45}),
+    end: new THREE.MeshStandardMaterial({map: tex.end, roughness: .95, envMapIntensity: .45}),
+    herb: new THREE.MeshStandardMaterial({color: 0x3b3a22, roughness: 1}),
+  };
+  const spinner = new THREE.Group(), cig = new THREE.Group();
+  cig.name = 'BrooklynTeaCig'; spinner.add(cig); scene.add(spinner); spinner.rotation.z = -.42;
+  const LEN = 84;
+
+  function paintSticker() {
+    const C = circ();
+    drawSticker(cvs.sticker, 60, 0, C, 0); tex.sticker.needsUpdate = true;
+  }
+  function paintTube() {
+    filterTex(cvs.filter); bodyTex(cvs.body); endTex(cvs.end);
+    tex.filter.needsUpdate = tex.body.needsUpdate = tex.end.needsUpdate = true;
+  }
+  function build() {
+    while (cig.children.length) { const m = cig.children.pop(); m.geometry.dispose(); }
+    const R = S.D/2, F = S.F, B = LEN - F;
+    const add = (geo, m, y, name) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.name = name; cig.add(o); return o; };
+    add(new THREE.CylinderGeometry(R, R, B, 96, 1, true), mat.body, B/2, 'Tube');
+    add(new THREE.CylinderGeometry(R, R, F, 96, 1, true), mat.filter, B + F/2, 'Filter');
+    add(new THREE.CylinderGeometry(R + .06, R + .06, S.H, 128, 1, true), mat.sticker, B + S.gap + S.H/2, 'Sticker');
+    const top = add(new THREE.CircleGeometry(R, 64), mat.end, LEN, 'MouthEnd'); top.rotation.x = -Math.PI/2;
+    const bot = add(new THREE.CircleGeometry(R, 64), mat.herb, 0, 'OpenEnd'); bot.rotation.x = Math.PI/2;
+    cig.position.y = -(B + S.gap + S.H/2);   // sticker at the origin
+  }
+  let view = 'close';
+  function frame() {
+    const whole = view === 'whole';
+    const c = new THREE.Vector3(0, whole ? LEN/2 + cig.position.y : 4, 0).applyEuler(spinner.rotation);
+    controls.target.copy(c);
+    const f = Math.max(1, .95 / (stage.clientWidth / Math.max(1, stage.clientHeight)));
+    camera.position.set(c.x + (whole ? 20 : 6), c.y + (whole ? 25 : 12), (whole ? 210 : 88) * f);
+    controls.update();
+  }
+  function update(what) {
+    if (what === 'sticker' || what === 'all') paintSticker();
+    if (what === 'tube' || what === 'all' || what === 'geom') paintTube();
+    if (what === 'geom' || what === 'all') { paintSticker(); build(); }
+  }
+  paintSticker(); paintTube(); build(); frame();
+
+  let spin = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setSpin = v => { spin = v; $('vSpin').classList.toggle('on', v); $('vSpin').setAttribute('aria-pressed', v); $('vSpin').textContent = v ? 'Spinning' : 'Spin'; };
+  setSpin(spin);
+  $('vSpin').addEventListener('click', () => setSpin(!spin));
+  $('vClose').addEventListener('click', () => { view = 'close'; $('vClose').classList.add('on'); $('vWhole').classList.remove('on'); frame(); });
+  $('vWhole').addEventListener('click', () => { view = 'whole'; $('vWhole').classList.add('on'); $('vClose').classList.remove('on'); frame(); });
+  controls.addEventListener('start', () => setSpin(false));
+
+  const fit = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(fit); ro.observe(stage); fit();
+  $('load').remove();
+  (function loop() { requestAnimationFrame(loop); if (spin) cig.rotation.y += .006; controls.update(); renderer.render(scene, camera); })();
+
+  // exports at real size: metres for glTF/USDZ, millimetres for STL
+  async function exporting(scale, fn) {
+    const r = cig.rotation.y, py = cig.position.y;
+    cig.rotation.y = 0; cig.position.y = 0; cig.scale.setScalar(scale); scene.updateMatrixWorld(true);
+    try { return await fn(); } finally { cig.scale.setScalar(1); cig.position.y = py; cig.rotation.y = r; scene.updateMatrixWorld(true); }
+  }
+  window.T = {
+    update,
+    glb: () => exporting(.001, () => new Promise((ok, bad) => new THREE.GLTFExporter().parse(cig, ok, bad, {binary: true}))),
+    usdz: () => THREE.USDZExporter && window.fflate ? exporting(.001, () => new THREE.USDZExporter().parse(cig)) : Promise.resolve(null),
+    stl: () => exporting(1, () => new THREE.STLExporter().parse(cig, {binary: true})),
+  };
+}
+start3D();
+{ const t = document.createElement('a'); if (t.relList && t.relList.supports && t.relList.supports('ar')) $('vAR').hidden = false; }
+
+/* ---------- downloads ---------- */
+const msg = t => $('dlmsg').textContent = t;
+const name = ext => `BTC_Filter_Sticker_${stickerLen().toFixed(1)}x${S.H.toFixed(1)}mm.${ext}`;
+function printCanvas(bleed) { return drawSticker(document.createElement('canvas'), 1200/25.4, -bleed, stickerLen() + bleed, bleed); }
+const toBlob = cv => new Promise(ok => cv.toBlob(ok, 'image/png'));
+function pdfExact() {
+  const L = stickerLen(), H = S.H, m = 6, b = 1;
+  const doc = new jspdf.jsPDF({unit: 'mm', format: [L + 2*m, H + 2*m], orientation: L > H ? 'l' : 'p'});
+  doc.addImage(printCanvas(b).toDataURL('image/png'), 'PNG', m - b, m - b, L + 2*b, H + 2*b, undefined, 'FAST');
+  doc.setLineWidth(.1); doc.setDrawColor(0);
+  for (const x of [m, m + L]) { doc.line(x, 0, x, m - b - .5); doc.line(x, H + 2*m, x, H + m + b + .5); }
+  for (const y of [m, m + H]) { doc.line(0, y, m - b - .5, y); doc.line(L + 2*m, y, L + m + b + .5, y); }
+  return doc.output('arraybuffer');
+}
+function pdfSheet() {
+  const L = stickerLen(), H = S.H, g = 3, W = 215.9, Ht = 279.4;
+  const cols = Math.floor((W - 16 + g)/(L + g)), rows = Math.floor((Ht - 24 + g)/(H + g));
+  const sx = (W - (cols*L + (cols - 1)*g))/2, sy = (Ht - (rows*H + (rows - 1)*g))/2;
+  const doc = new jspdf.jsPDF({unit: 'mm', format: 'letter'});
+  const img = printCanvas(0).toDataURL('image/png');
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) doc.addImage(img, 'PNG', sx + i*(L + g), sy + j*(H + g), L, H, 'st', 'FAST');
+  doc.setFontSize(7); doc.setTextColor(110);
+  doc.text(`${cols*rows} stickers, each ${L.toFixed(1)} x ${H.toFixed(1)} mm. Print at 100% (no scaling) and cut on the edges.`, sx, Ht - sy + 5);
+  return doc.output('arraybuffer');
+}
+async function makeZip() {
+  const zip = new JSZip();
+  zip.file('BTC_Cigarette_with_Sticker.glb', await T.glb());
+  const usdz = await T.usdz();
+  if (usdz) zip.file('BTC_Cigarette_with_Sticker_iPhone.usdz', usdz);
+  zip.file(name('png'), await toBlob(printCanvas(1)));
+  zip.file('README.txt', 'Brooklyn Tea Cigs cigarette with filter sticker, at real size.\r\n\r\n' +
+    'BTC_Cigarette_with_Sticker.glb: the 3D model. Open it in Blender (File > Import > glTF 2.0) to edit it, or in Windows 3D Viewer or any online glTF viewer.\r\n' +
+    'BTC_Cigarette_with_Sticker_iPhone.usdz: the same model for iPhone and iPad. Tap it in the Files app to view it in 3D or in AR.\r\n' +
+    'The PNG is the flat sticker at 1200 dpi with 1 mm bleed on every side.\r\n');
+  return zip.generateAsync({type: 'blob'});
+}
+(async () => {
+  const dl = {save: async ({filename, data}) => {
+    const blob = data instanceof Blob ? data : new Blob([data]);
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return {status: 'saved'};
+  }};
+  msg('Every file uses the design shown above.');
+  const go = (id, fn) => $(id).addEventListener('click', async () => {
+    $(id).disabled = true; msg('Preparing…');
+    try {
+      const r = await fn();
+      msg('Downloading. On iPhone, find it in the Files app under Downloads.');
+    } catch (e) {
+      const code = e && e.code;
+      msg(code === 'declined' ? 'Not saved.' : code === 'rate_limited' ? 'Another save is still open. Try again in a moment.' :
+          code === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser or on a computer.' :
+          (code === 'needs3d' ? 'The 3D model has not loaded here.' : 'That file could not be saved here.'));
+    }
+    $(id).disabled = false;
+  });
+  const need3d = () => { if (!window.T) throw {code: 'needs3d'}; };
+  go('dPdf', () => dl.save({filename: name('pdf'), data: pdfExact()}));
+  go('dSheet', () => dl.save({filename: 'BTC_Filter_Sticker_Sheet_Letter.pdf', data: pdfSheet()}));
+  go('dPng', async () => dl.save({filename: name('png'), data: await toBlob(printCanvas(1))}));
+  go('dZip', async () => { need3d(); return dl.save({filename: 'BTC_Cigarette_3D_Model.zip', data: await makeZip()}); });
+  go('dStl', async () => { need3d(); const dv = await T.stl(); return dl.save({filename: 'BTC_Cigarette.stl', data: dv.buffer}); });
+})();
+}
+</script>
+</body>
+</html>
