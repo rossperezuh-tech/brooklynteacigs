@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brooklyn Tea Cigs — Order at the bar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0A; --char:#131211; --gold:#C9A24B; --gold-hi:#EBD08A; --gold-lo:#8E6B2C;
+    --line:rgba(201,162,75,.42); --hair:rgba(201,162,75,.18); --bone:#F0E9D8; --mute:#A39C8B; --rose:#C2283A;
+    --foil:linear-gradient(180deg,#F3DFA6 0%,#D4AE57 44%,#A07A30 100%);
+    --serif:'Bodoni Moda','Times New Roman',Times,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box; margin:0}
+  html,body{background:var(--ink); color:var(--bone); font-family:var(--sans); -webkit-font-smoothing:antialiased}
+  body{min-height:100vh; min-height:100dvh; display:flex; justify-content:center; padding:max(18px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+  main{width:100%; max-width:440px}
+  .brand{text-align:center; padding:6px 0 14px}
+  .brand .k{font-size:.7rem; letter-spacing:.32em; text-transform:uppercase; color:var(--gold)}
+  .brand h1{font-family:var(--serif); font-weight:600; font-size:2rem; line-height:1.05; margin-top:6px;
+    background:var(--foil); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .brand .at{margin-top:8px; font-size:.86rem; color:var(--mute)}
+  .card{background:var(--char); border:1px solid var(--line); border-radius:14px; padding:18px}
+  .pack{display:flex; gap:14px; align-items:center}
+  .pack img{width:86px; height:auto; flex:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+  .pack p{font-size:.92rem; line-height:1.45; color:#d7cfbd}
+  .pack b{color:var(--bone); font-weight:500}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 12px}
+  .opt{position:relative}
+  .opt input{position:absolute; opacity:0; inset:0}
+  .opt label{display:block; text-align:center; border:1px solid var(--hair); border-radius:12px; padding:14px 8px; cursor:pointer; transition:.15s}
+  .opt input:checked + label{border-color:var(--gold); background:rgba(201,162,75,.09); box-shadow:inset 0 0 0 1px var(--gold)}
+  .opt input:focus-visible + label{outline:2px solid var(--gold-hi); outline-offset:2px}
+  .opt .q{font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--mute)}
+  .opt .p{font-family:var(--serif); font-size:1.9rem; color:var(--gold-hi); margin-top:2px}
+  .opt .s{font-size:.75rem; color:var(--gold); min-height:1em}
+  .field{margin:6px 0 12px}
+  .field label{display:block; font-size:.78rem; color:var(--mute); margin-bottom:6px}
+  .field input{width:100%; background:#0d0c0b; border:1px solid var(--hair); border-radius:10px; color:var(--bone); font:inherit; font-size:1rem; padding:12px}
+  .field input:focus{outline:none; border-color:var(--gold)}
+  .chk{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:#d7cfbd; margin:4px 0 14px; cursor:pointer}
+  .chk input{width:20px; height:20px; accent-color:var(--gold); flex:none; margin-top:1px}
+  .btn{display:block; width:100%; text-align:center; border:0; border-radius:12px; padding:16px; cursor:pointer;
+    font:600 .95rem var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#1a1408; background:var(--foil); text-decoration:none}
+  .btn[disabled]{opacity:.4; cursor:not-allowed}
+  .fine{font-size:.76rem; color:var(--mute); text-align:center; margin-top:12px; line-height:1.5}
+  .err{color:#ff8f8f; font-size:.85rem; min-height:1.2em; margin-bottom:6px}
+  /* receipt */
+  #rcpt[hidden],#order[hidden]{display:none}
+  .live{position:relative; overflow:hidden; text-align:center; border:1px solid var(--gold); border-radius:14px; padding:20px 16px 18px; background:var(--char)}
+  .live::before{content:""; position:absolute; inset:-40%; background:conic-gradient(from 0deg,transparent 0 70%,rgba(235,208,138,.16) 80%,transparent 90%); animation:spin 4s linear infinite}
+  .live>*{position:relative}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .live .k{font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold)}
+  .live .code{font-family:var(--serif); font-size:3rem; font-weight:600; letter-spacing:.06em; margin:6px 0 2px; color:var(--gold-hi)}
+  .live .qty{font-size:1.25rem; margin:2px 0 10px}
+  .live .clock{font-variant-numeric:tabular-nums; font-size:1.6rem; letter-spacing:.06em}
+  .live .when{font-size:.8rem; color:var(--mute); margin-top:2px}
+  .steps{margin:14px 0 0; padding:0; list-style:none; counter-reset:s}
+  .steps li{counter-increment:s; display:flex; gap:10px; font-size:.92rem; line-height:1.45; color:#d7cfbd; margin:9px 0}
+  .steps li::before{content:counter(s); flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--gold); color:var(--gold); font-size:.75rem; display:grid; place-items:center; margin-top:1px}
+  .ghost{background:none; border:1px solid var(--line); color:var(--gold-hi)}
+  .row2{display:grid; gap:10px; margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="k">Tap · Pay · Enjoy</div>
+    <h1>Brooklyn Tea Cigs</h1>
+    <div class="at" id="atBar"></div>
+  </div>
+
+  <!-- step 1: choose and pay -->
+  <form id="order" class="card" novalidate>
+    <div class="pack">
+      <img src="btc3d/black-pack.webp" width="760" height="1084" alt="Brooklyn Tea Cigs black pack">
+      <p><b>Herbal cigarettes, 24 per pack.</b> Green tea, peppermint, mullein, rose and lavender. No tobacco. No nicotine.</p>
+    </div>
+    <div class="opts" role="radiogroup" aria-label="How many packs">
+      <div class="opt"><input type="radio" name="qty" id="q1" value="1" checked><label for="q1"><div class="q">1 pack</div><div class="p" id="p1"></div><div class="s">&nbsp;</div></label></div>
+      <div class="opt"><input type="radio" name="qty" id="q2" value="2"><label for="q2"><div class="q">2 packs</div><div class="p" id="p2"></div><div class="s" id="s2"></div></label></div>
+    </div>
+    <div class="field">
+      <label for="fname">First name (so the bartender can call you)</label>
+      <input id="fname" autocomplete="given-name" maxlength="30">
+    </div>
+    <label class="chk"><input type="checkbox" id="is21"> I am 21 or older. The bartender may check my ID.</label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="payBtn" type="submit" disabled>Pay</button>
+    <p class="fine">Pay on your phone, then show the next screen to the bartender to get your pack.</p>
+  </form>
+
+  <!-- step 2: show this to the bartender -->
+  <section id="rcpt" hidden>
+    <div class="live" aria-live="polite">
+      <div class="k">Show the bartender</div>
+      <div class="code" id="rCode"></div>
+      <div class="qty" id="rQty"></div>
+      <div class="clock" id="rClock"></div>
+      <div class="when" id="rWhen"></div>
+    </div>
+    <ol class="steps">
+      <li id="rPayStep"></li>
+      <li>Show this screen to the bartender. The moving shine and ticking clock show it is live.</li>
+      <li>Bartender checks the payment and hands you your pack.</li>
+    </ol>
+    <div class="row2">
+      <a class="btn" id="rPay" target="_blank" rel="noopener">Open payment again</a>
+      <button class="btn ghost" type="button" id="rNew">Start a new order</button>
+    </div>
+    <p class="fine">Questions: <span id="rMail"></span></p>
+  </section>
+</main>
+<script>
+  // ===== SETTINGS: edit these =====
+  const PAY = {
+    mode: 'venmo',                 // 'venmo' now. When your new payment system is ready, switch to 'link'
+    venmo: 'ross-Perezz',          // without the @
+    links: { 1: '', 2: '' },       // for mode 'link': a payment link for 1 pack and for 2 packs (Stripe/Square)
+    orderEmail: 'hello@brooklynteacigs.com'
+  };
+  const PRICE = { 1: 15, 2: 25 };
+  // Bar codes go on each display's QR code and tap sticker: bar.html?b=01
+  const BARS = {
+    '01': 'Test bar'
+  };
+  // =================================
+
+  const $ = id => document.getElementById(id);
+  const code = (new URLSearchParams(location.search).get('b') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 12).toUpperCase();
+  const barName = BARS[code] || BARS[code.toLowerCase()] || (code ? 'Bar ' + code : '');
+  $('atBar').textContent = barName ? 'Order here at ' + barName : 'Order at the bar';
+  $('p1').textContent = '$' + PRICE[1]; $('p2').textContent = '$' + PRICE[2];
+  $('s2').textContent = 'Save $' + (PRICE[1] * 2 - PRICE[2]);
+  $('rMail').textContent = PAY.orderEmail;
+
+  const qty = () => +document.querySelector('input[name=qty]:checked').value;
+  function refresh(){
+    $('payBtn').disabled = !$('is21').checked;
+    $('payBtn').textContent = (PAY.mode === 'venmo' ? 'Pay $' + PRICE[qty()] + ' with Venmo' : 'Pay $' + PRICE[qty()]);
+  }
+  document.querySelectorAll('input[name=qty]').forEach(r => r.addEventListener('change', refresh));
+  $('is21').addEventListener('change', () => { $('err').textContent = ''; refresh(); });
+  refresh();
+
+  function payLink(o){
+    if(PAY.mode === 'link' && PAY.links[o.qty]) return PAY.links[o.qty] + (PAY.links[o.qty].includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(o.num);
+    const note = `${o.num} · ${o.qty} pack${o.qty > 1 ? 's' : ''} · ${o.bar || 'bar'}`;
+    return `https://venmo.com/${encodeURIComponent(PAY.venmo)}?txn=pay&amount=${o.total}&note=${encodeURIComponent(note)}`;
+  }
+
+  const KEY = 'btc-bar-order';
+  function showReceipt(o){
+    $('order').hidden = true; $('rcpt').hidden = false;
+    $('rCode').textContent = o.num;
+    $('rQty').textContent = `${o.qty} pack${o.qty > 1 ? 's' : ''} · $${o.total}${o.name ? ' · ' + o.name : ''}`;
+    $('rWhen').textContent = 'Ordered ' + new Date(o.t).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + (o.bar ? ' at ' + o.bar : '');
+    $('rPay').href = payLink(o);
+    $('rPayStep').textContent = PAY.mode === 'venmo'
+      ? `Pay $${o.total} to @${PAY.venmo} on Venmo (it opened with the amount filled in). Keep the Venmo "paid" screen.`
+      : `Pay $${o.total} on the payment page that opened.`;
+    window.scrollTo(0, 0);
+  }
+  setInterval(() => { $('rClock').textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit', second:'2-digit'}); }, 250);
+
+  $('order').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!$('is21').checked){ $('err').textContent = 'Please confirm you are 21 or older.'; return; }
+    const q = qty();
+    const o = { num: 'B' + (code || 'X') + '-' + Date.now().toString(36).slice(-4).toUpperCase(),
+                qty: q, total: PRICE[q], bar: barName, code, name: $('fname').value.trim().slice(0, 30), t: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(_) {}
+    window.open(payLink(o), '_blank', 'noopener');
+    showReceipt(o);
+    // email the order so sales can be matched to each bar
+    fetch(`https://formsubmit.co/ajax/${PAY.orderEmail}`, {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({ _subject: `Bar order ${o.num} - $${o.total} - ${o.bar || 'unknown bar'}`, order: o.num,
+        bar: o.bar || 'unknown', bar_code: o.code || '-', packs: o.qty, total: '$' + o.total, payment: PAY.mode,
+        first_name: o.name || '-', confirmed_21: 'yes', time: new Date(o.t).toString(), _template: 'table', _captcha: 'false' })
+    }).catch(() => {});
+  });
+
+  $('rNew').addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); } catch(_) {}
+    $('rcpt').hidden = true; $('order').hidden = false; $('is21').checked = false; refresh();
+  });
+
+  // coming back from the payment app: show the last order again (for 45 minutes)
+  try {
+    const last = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(last && Date.now() - last.t < 45 * 60 * 1000) showReceipt(last);
+  } catch(_) {}
+</script>
+</body>
+</html>
